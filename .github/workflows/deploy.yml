@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Build and deploy Online Notepad to GitHub Pages
 
 on:
   push:
@@ -18,23 +18,32 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Checkout source
+        uses: actions/checkout@v5
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --no-audit --no-fund
 
       - name: Build static site
         run: npm run build
         env:
-          GITHUB_ACTIONS: true
+          GITHUB_ACTIONS: "true"
           GITHUB_REPOSITORY: ${{ github.repository }}
+
+      - name: Verify static export
+        run: test -f out/index.html
+
+      - name: Ensure GitHub Pages does not process the export with Jekyll
+        run: touch out/.nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

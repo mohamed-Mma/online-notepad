@@ -87,6 +87,24 @@
 
 ---
 
+## 🌐 Deploy to GitHub Pages
+
+This repository is configured for **Next.js static export**. GitHub Pages serves the generated `out/` directory; it does not run a Next.js server. The app stores notes in the visitor’s browser (IndexedDB with local fallback), so notes do not automatically sync between devices.
+
+1. Push this repository to the `main` branch.
+2. In GitHub, open **Settings → Pages**.
+3. Set **Build and deployment → Source** to **GitHub Actions** (not “Deploy from a branch”).
+4. Open the **Actions** tab and wait for **Build and deploy Online Notepad to GitHub Pages** to finish successfully.
+5. Visit [https://mohamed-mma.github.io/online-notepad/](https://mohamed-mma.github.io/online-notepad/).
+
+The workflow installs dependencies, builds a static export, verifies `out/index.html`, and deploys only the `out/` directory.
+
+### License selection
+
+The repository contains several alternative license texts for review: MIT (`LICENSE`), Apache-2.0 (`LICENSE-APACHE`), BSD-3-Clause (`LICENSE-BSD`), ISC (`LICENSE-ISC`), MPL-2.0 (`LICENSE-MPL-2.0`), GPL-3.0 (`LICENSE-GPL-3.0`), and LGPL-3.0 (`LICENSE-LGPL-3.0`). **These are alternatives, not cumulative permissions.** Before distributing the project, choose one license as the project’s governing license and clearly identify it here. Third-party dependencies retain their own licenses.
+
+---
+
 ## 🚀 Getting Started
 
 ```bash
